@@ -13,9 +13,11 @@ use url::Url;
 fn main() {
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
+  // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1 || (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row == cell.col || cell.row + cell.col == 8).collect_vec();
 
   // generate_classic(&SudokuConstraints::new(9));
+  // println!("{}", constraints_to_url(&generate_classic_constraints_with_fixed_cells(&SudokuConstraints::new(9), cells)));
   // generate_kropki(&SudokuConstraints::new(9));
   // generate_kropki(&SudokuConstraints::new(9).with_kropki_negative());
   // generate_kropki(&SudokuConstraints::new(6));
@@ -97,7 +99,7 @@ fn print_technique_tally(constraints: &SudokuConstraints) {
   let logical_solution = logical_solver.solve();
   println!("-----------------");
   println!("{}", logical_solution.steps.len());
-  for (technique_kind, technique_kind_steps_count) in &logical_solution.steps.iter().counts_by(|step| step.technique_kind) {
+  for (technique_kind, technique_kind_steps_count) in logical_solution.steps.iter().counts_by(|step| step.technique_kind).into_iter().sorted_by_key(|(_, count)| *count) {
     println!("{technique_kind_steps_count}x {technique_kind}");
   }
 }
@@ -434,6 +436,7 @@ fn simplify_grid_with_constraints(grid: &mut Grid, constraints: &SudokuConstrain
       println!("SUCCESS!");
       println!("{}\n", grid.to_string(Some("\n")));
       println!("{}", constraints_to_url(&constraints.clone().with_fixed_numbers_grid(grid)));
+      print_technique_tally(&constraints.clone().with_fixed_numbers_grid(grid));
     } else {
       println!("FAIL!");
       grid[row][col] = value;
@@ -546,27 +549,61 @@ fn generate_thermo(existing_constraints: &SudokuConstraints) {
     .clone()
     .with_thermos(thermos.clone());
 
-  simplify_grid_with_constraints(&mut grid, &constraints);
+  // Remove some given digits and some thermos
 
-  constraints = constraints.with_fixed_numbers_grid(&grid);
+  assert!(is_grid_solvable(&grid, &constraints));
 
-  println!("thermo count: {}", thermos.len());
+  let mut cells: Vec<CellPosition> = CellPosition::all_cells_in_grid_size(constraints.grid_size)
+    .filter(|cell| grid[cell.row][cell.col] != 0)
+    .collect();
+  cells.shuffle(&mut rand::rng());
 
-  // TODO: rename below from renban to thermo!
-  let mut minimal_renbans: Vec<lisudoku_solver::types::Thermo> = thermos.clone();
-  minimal_renbans.shuffle(&mut rand::rng());
-  for without_index in (0..minimal_renbans.len()).rev() {
-    let thermo = minimal_renbans.remove(without_index);
-    if is_thermo_solvable(&minimal_renbans, &constraints) {
-      println!("SUCCESS!");
+  thermos.shuffle(&mut rand::rng());
+
+  println!("themo count: {}", thermos.len());
+
+  let mut cells_index = 0;
+  let mut thermos_index: i32 = thermos.len() as i32 - 1;
+
+  while cells_index < cells.len() || thermos_index >= 0 {
+    if cells_index < cells.len() && (thermos_index < 0 || cells_index < cells.len() / 2 || rand::rng().random_bool(3.0 / 4.0)) {
+      let CellPosition { row, col } = cells[cells_index];
+      let value = grid[row][col];
+      assert_ne!(value, 0);
+      grid[row][col] = 0;
+
+      if is_grid_solvable(&grid, &constraints) {
+        println!("[cells] SUCCESS!");
+        println!("{}\n", grid.to_string(Some("\n")));
+        constraints = constraints.with_fixed_numbers_grid(&grid);
+        println!("{}", constraints_to_url(&constraints));
+        print_technique_tally(&constraints);
+      } else {
+        println!("[cells] FAIL!");
+        grid[row][col] = value;
+      }
+
+      cells_index += 1;
     } else {
-      minimal_renbans.insert(without_index, thermo);
+      let thermo = thermos.remove(thermos_index as usize);
+      if is_thermo_solvable(&thermos, &constraints) {
+        println!("[thermo] SUCCESS!");
+        constraints = constraints.with_thermos(thermos.iter().cloned());
+        println!("{}", constraints_to_url(&constraints));
+        print_technique_tally(&constraints);
+      } else {
+        println!("[thermo] FAIL!");
+        thermos.insert(thermos_index as usize, thermo);
+      }
+
+      thermos_index -= 1;
     }
   }
 
-  println!("final thermo count: {}", minimal_renbans.len());
+  println!("final thermo count: {}", thermos.len());
 
-  let constraints = constraints.with_thermos(minimal_renbans);
+  assert!(is_constraints_solvable(&constraints));
+
   println!("{}", constraints_to_url(&constraints));
 }
 
