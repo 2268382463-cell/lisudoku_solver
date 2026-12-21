@@ -27,8 +27,10 @@ fn main() {
   // generate_thermo(&SudokuConstraints::new(9));
   // generate_thermo(&SudokuConstraints::new(6));
   // generate_irregular(&SudokuConstraints::new(9));
+  // generate_irregular(&SudokuConstraints::new(9).with_top_bottom());
   // generate_odd_even(&SudokuConstraints::new(9));
   // generate_renban(&SudokuConstraints::new(9));
+  // generate_renban(&SudokuConstraints::new(9).with_anti_knight());
   // generate_renban(&SudokuConstraints::new(6));
   // generate_renban(&SudokuConstraints::new(4));
   // generate_killer(&SudokuConstraints::new(9));
@@ -1003,6 +1005,8 @@ fn generate_extra_regions(existing_constraints: &SudokuConstraints) {
         println!("{}\n", grid.to_string(Some("\n")));
 
         constraints = constraints.with_fixed_numbers_grid(&grid);
+        println!("{}", constraints_to_url(&constraints.clone()));
+        print_technique_tally(&constraints.clone());
       } else {
         println!("[cells] FAIL!");
         grid[row][col] = value;
@@ -1014,6 +1018,8 @@ fn generate_extra_regions(existing_constraints: &SudokuConstraints) {
       if is_extra_regions_solvable(&extra_regions, &constraints) {
         println!("[extra region] SUCCESS!");
         constraints = constraints.with_extra_regions(extra_regions.iter().cloned());
+        println!("{}", constraints_to_url(&constraints.clone().with_fixed_numbers_grid(&grid)));
+        print_technique_tally(&constraints.clone().with_fixed_numbers_grid(&grid));
       } else {
         println!("[extra region] FAIL!");
         extra_regions.insert(extra_regions_index as usize, extra_region);
