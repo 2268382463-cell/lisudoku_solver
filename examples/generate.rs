@@ -15,6 +15,8 @@ fn main() {
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row.abs_diff(cell.col) <= 1 || (cell.row + cell.col).abs_diff(8) <= 1).collect_vec();
   // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| cell.row == cell.col || cell.row + cell.col == 8).collect_vec();
+  // circle
+  // let cells = CellPosition::all_cells_in_grid_size(9).into_iter().filter(|cell| ((cell.row as i32 - 4).pow(2) + (cell.col as i32 - 4).pow(2)).abs_diff(8) <= 2).collect_vec();
 
   // generate_classic(&SudokuConstraints::new(9));
   // println!("{}", constraints_to_url(&generate_classic_constraints_with_fixed_cells(&SudokuConstraints::new(9), cells)));
