@@ -1,6 +1,7 @@
 use crate::{solver::logical::logical_solver::LogicalSolver, types::{FixedNumber, Grid, SolutionType, SudokuConstraints}};
 
 // German Sudoku Championship 2023 Qualification https://logic-masters.de/Wettbewerbe/CE/wettbewerb.php?id=216
+// N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wEYAaETUgdw4BfbgDcAhiyQx8ATmElyVGvTxNW%2BAKzdeAvO2Ehxk6XgDs8kGQrU6DEMzZnt%2FIaIlT8ANgtWlt1fbqeAAMzroATAZGHngALD6KNipqjuFh%2BADMUe4mkZwK1sp2DpnpeFluxvgAHAmF%2Fin4sWXxlTHm%2BZaJRQEleJ4t2VV6dX7JgY7VZRpDMRUFY8VBoTwu%2FbMmM52%2BSUuOGWXebSb6290NExxlHYY5TaO7vUFTq7o30SeCALrcAOaYEDgAGUIAAvEwybiUUjEABCpEo0JQ%2BEomCkgiAA%3D%3D
 #[test]
 fn solves_top_bottom_9x9_german_championship_2023_puzzle() {
   let constraints = SudokuConstraints::new(9)
@@ -69,4 +70,15 @@ fn solves_top_bottom_9x9_wsc_2022_puzzle() {
     ])
   );
   insta::assert_yaml_snapshot!(result.steps);
+}
+
+#[test]
+fn find_no_solutions_for_invalid_top_bottom_9x9_in_performance_mode() {
+  let constraints = SudokuConstraints::new(9)
+    .with_fixed_numbers([ FixedNumber::new(0, 0, 1), FixedNumber::new(1, 2, 2) ])
+    .with_top_bottom();
+  let mut solver = LogicalSolver::new(constraints).with_performance_mode();
+  let result = solver.solve();
+  assert_eq!(result.solution_type, SolutionType::None);
+  assert_eq!(result.solution, None);
 }

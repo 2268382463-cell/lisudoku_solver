@@ -497,21 +497,6 @@ snapshot_kind: text
 - techniqueKind: TopBottomCandidateUpdate
   cells: []
   values:
-    - 5
-  areas:
-    - type: Row
-      value: 4
-    - type: Row
-      value: 5
-  affectedCells:
-    - row: 4
-      col: 8
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: TopBottomCandidateUpdate
-  cells: []
-  values:
     - 6
   areas:
     - type: Row
@@ -529,15 +514,15 @@ snapshot_kind: text
 - techniqueKind: TopBottomCandidateUpdate
   cells: []
   values:
-    - 6
+    - 5
   areas:
     - type: Row
-      value: 5
+      value: 4
     - type: Row
-      value: 6
+      value: 5
   affectedCells:
-    - row: 5
-      col: 4
+    - row: 4
+      col: 8
   grid: ~
   candidates: ~
   invalidStateReason: ~
@@ -553,6 +538,21 @@ snapshot_kind: text
   affectedCells:
     - row: 6
       col: 8
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: TopBottomCandidateUpdate
+  cells: []
+  values:
+    - 6
+  areas:
+    - type: Row
+      value: 5
+    - type: Row
+      value: 6
+  affectedCells:
+    - row: 5
+      col: 4
   grid: ~
   candidates: ~
   invalidStateReason: ~
@@ -675,6 +675,25 @@ snapshot_kind: text
     - row: 3
       col: 1
     - row: 3
+      col: 8
+  grid: ~
+  candidates: ~
+  invalidStateReason: ~
+- techniqueKind: TopBottomCandidateUpdate
+  cells: []
+  values:
+    - 7
+  areas:
+    - type: Row
+      value: 2
+    - type: Row
+      value: 3
+  affectedCells:
+    - row: 2
+      col: 1
+    - row: 2
+      col: 2
+    - row: 2
       col: 8
   grid: ~
   candidates: ~
@@ -842,25 +861,6 @@ snapshot_kind: text
       col: 0
     - row: 8
       col: 1
-  grid: ~
-  candidates: ~
-  invalidStateReason: ~
-- techniqueKind: TopBottomCandidateUpdate
-  cells: []
-  values:
-    - 7
-  areas:
-    - type: Row
-      value: 2
-    - type: Row
-      value: 3
-  affectedCells:
-    - row: 2
-      col: 1
-    - row: 2
-      col: 2
-    - row: 2
-      col: 8
   grid: ~
   candidates: ~
   invalidStateReason: ~

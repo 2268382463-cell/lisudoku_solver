@@ -75,3 +75,43 @@ fn brute_solver_without_logic_finds_unique_solution_in_top_bottom_4x4() {
   assert_eq!(result.solution_count, 1);
   assert_eq!(result.solution.unwrap(), solution);
 }
+
+fn top_bottom_9x9_multiple_solution_constraints() -> SudokuConstraints {
+  SudokuConstraints::new(9)
+    .with_fixed_numbers(
+      [
+        FixedNumber::new(0, 7, 8),
+        FixedNumber::new(1, 6, 7),
+        FixedNumber::new(1, 8, 1),
+        FixedNumber::new(2, 5, 6),
+        FixedNumber::new(2, 7, 2),
+        FixedNumber::new(3, 4, 5),
+        FixedNumber::new(3, 6, 3),
+        FixedNumber::new(4, 5, 7),
+        FixedNumber::new(5, 2, 3),
+        FixedNumber::new(6, 1, 2),
+        FixedNumber::new(7, 0, 1),
+        FixedNumber::new(7, 2, 8),
+      ]
+    )
+    .with_top_bottom()
+}
+
+#[test]
+#[ignore="solver needs more optimizations"]
+#[timeout(10_000)]
+fn brute_solver_without_logic_finds_many_solutions_in_top_bottom_9x9() {
+  let constraints = top_bottom_9x9_multiple_solution_constraints();
+  let mut solver = BruteSolver::new(constraints);
+  let result = solver.solve();
+  assert_eq!(result.solution_count, 2);
+}
+
+#[test]
+#[timeout(1_000)]
+fn brute_solver_with_logic_finds_many_solutions_in_top_bottom_9x9() {
+  let constraints = top_bottom_9x9_multiple_solution_constraints();
+  let mut solver = BruteSolver::new(constraints).with_logic();
+  let result = solver.solve();
+  assert_eq!(result.solution_count, 2);
+}

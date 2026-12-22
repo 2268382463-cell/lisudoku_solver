@@ -15,6 +15,10 @@ impl CandidateSet {
     Self::default()
   }
 
+  pub(crate) fn from_bitmask(mask: u16) -> CandidateSet {
+    CandidateSet { mask }
+  }
+
   pub(crate) fn all_candidates(grid_size: u32) -> CandidateSet {
     // Creates a mask containing all values from 1 to grid_size
     CandidateSet{

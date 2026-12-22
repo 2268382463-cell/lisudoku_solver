@@ -126,8 +126,11 @@ impl LogicalSolver {
       }
     }
 
-    // Check whether final state is valid
-    if !self.performance_mode || (!solution_steps.is_empty() && found_grid_step) {
+    // Check whether final state is valid (only when steps other than CandidateInitialization)
+    if !self.performance_mode ||
+       solution_steps.len() > 1 ||
+       (solution_steps.len() == 1 && solution_steps.first().unwrap().technique_kind == TechniqueKind::CandidateInitialization)
+    {
       let check = self.state.check_partially_solved();
       if !check.solved {
         return SudokuLogicalSolveResult::no_solution(

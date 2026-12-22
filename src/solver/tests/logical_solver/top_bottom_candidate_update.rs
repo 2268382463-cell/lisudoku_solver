@@ -99,3 +99,15 @@ fn top_bottom_candidate_update_descending_from_row_1() {
   assert!(!solver.state.candidates[0][2].contains(&4));
   assert_eq!(solver.state.candidates[0][2].len(), 3);
 }
+
+#[test]
+fn top_bottom_candidate_update_does_not_update_given_digits() {
+  let constraints = SudokuConstraints::new(9)
+    .with_fixed_numbers([ FixedNumber::new(0, 0, 1), FixedNumber::new(1, 2, 2) ])
+    .with_top_bottom();
+  let mut solver = LogicalSolver::new(constraints);
+
+  solver.apply_step(&mut CandidateInitialization.run(&solver).first().unwrap());
+  let steps = TopBottomCandidateUpdate::new(false).run(&solver);
+  assert!(steps.is_empty());
+}

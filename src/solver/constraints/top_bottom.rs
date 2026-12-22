@@ -5,7 +5,7 @@ pub(crate) struct TopBottomConstraint;
 
 impl ConstraintDefinition for TopBottomConstraint {
   fn check_grid_special_validity(&self, grid: &Grid, candidates: &CandidateGrid) -> GridCheckResult {
-    let valid = TopBottomCandidateUpdate::new(true).run_with_data(grid, candidates).is_empty();
+    let (valid, _) = TopBottomCandidateUpdate::new(true).run_with_data(grid, candidates);
 
     if valid {
       return GridCheckResult::solved()
