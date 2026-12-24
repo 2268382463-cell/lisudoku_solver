@@ -1,5 +1,6 @@
 use crate::{solver::logical::{logical_solver::LogicalSolver, techniques::{TechniqueDefinition, TechniqueKind, palindrome_value::PalindromeValue}}, types::{Area, CellPosition, FixedNumber, Palindrome, SudokuConstraints}};
 
+// N4IgZglgHgpgJgOQK4FsBGMBOBnEAuAbVAAcB7bCAFwlIDt9QBjUgG3wAYAaETUgdw4BfbgDcAhiyQx8ARmElyVGvTxNW%2BAMzdeAvO2Ehxk6XgBMggLrcA5pghwAyhABeJgJzdiEiLTi8UMLiERCDMbHra%2FEKcauEykbpyMaHqZgnRsZrpevIp4QAs2XIWFoJAA%3D
 #[test]
 fn palindrome_value_sets_mirrored_cells() {
   let constraints = SudokuConstraints::new(9)
@@ -9,8 +10,8 @@ fn palindrome_value_sets_mirrored_cells() {
     .with_palindromes(
       [
         Palindrome(vec![
-          CellPosition::new(0, 0), CellPosition::new(0, 1), CellPosition::new(0, 2),
-          CellPosition::new(0, 3), CellPosition::new(0, 4),
+          CellPosition::new(0, 0), CellPosition::new(1, 1), CellPosition::new(0, 2),
+          CellPosition::new(0, 3), CellPosition::new(1, 4),
         ])
       ]
     );
@@ -21,19 +22,19 @@ fn palindrome_value_sets_mirrored_cells() {
 
   let step = &steps[0];
   assert_eq!(step.technique_kind, TechniqueKind::PalindromeValue);
-  assert_eq!(step.cells, vec![CellPosition::new(0, 4)]);
+  assert_eq!(step.cells, vec![CellPosition::new(1, 4)]);
   assert_eq!(step.values, vec![1]);
   assert_eq!(step.areas, vec![ Area::Palindrome(0) ]);
-  assert_eq!(solver.state.value_at(&CellPosition::new(0, 4)), 0);
+  assert_eq!(solver.state.value_at(&CellPosition::new(1, 4)), 0);
   solver.apply_step(&step);
-  assert_eq!(solver.state.value_at(&CellPosition::new(0, 4)), 1);
+  assert_eq!(solver.state.value_at(&CellPosition::new(1, 4)), 1);
 
   let step = &steps[1];
   assert_eq!(step.technique_kind, TechniqueKind::PalindromeValue);
-  assert_eq!(step.cells, vec![CellPosition::new(0, 1)]);
+  assert_eq!(step.cells, vec![CellPosition::new(1, 1)]);
   assert_eq!(step.values, vec![2]);
   assert_eq!(step.areas, vec![ Area::Palindrome(0) ]);
-  assert_eq!(solver.state.value_at(&CellPosition::new(0, 1)), 0);
+  assert_eq!(solver.state.value_at(&CellPosition::new(1, 1)), 0);
   solver.apply_step(&step);
-  assert_eq!(solver.state.value_at(&CellPosition::new(0, 1)), 2);
+  assert_eq!(solver.state.value_at(&CellPosition::new(1, 1)), 2);
 }

@@ -92,7 +92,17 @@ pub(crate) trait TechniqueDefinition {
         }
 
         if state.value_at(&cell) == 0 {
-          state.set_value(&cell, value);
+          let valid = state.set_value(&cell, value);
+
+          if !valid {
+            return GridCheckResult::unsolved(
+              InvalidStateReason {
+                state_type: InvalidStateType::CellInvalidValue,
+                area: Area::Cell(cell.row, cell.col),
+                values: vec![value],
+              }
+            )
+          }
 
           if state.candidates_active {
             state.candidates[row][col].clear();

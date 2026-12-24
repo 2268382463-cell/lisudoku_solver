@@ -1,4 +1,4 @@
-use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition, FixedNumber, Thermo, SudokuConstraints}};
+use crate::{solver::logical::logical_solver::LogicalSolver, types::{CellPosition, FixedNumber, SudokuConstraints, Thermo}};
 
 // https://youtu.be/LwkNChSO2yE
 #[test]

@@ -1,4 +1,4 @@
-use crate::{solver::brute::BruteSolver, types::{CellPosition, FixedNumber, Grid, KropkiDot, SudokuConstraints}};
+use crate::{solver::brute::BruteSolver, types::{CellPosition, FixedNumber, Grid, KropkiDot, Palindrome, SudokuConstraints, Thermo}};
 use ntest::timeout;
 
 // N4IghgdgLglg0jCBzEAuKAnArgUwDTjTwQxIAWUamuBAZjAB44AmAclgLYBGOGAzmgDaoAA4B7PjFhiIaUAGMxAGzQBGAhjEB3NACYAvgQBuYJbjQBmQ6IlSYMuSEUrUAVg3a0AFkMgTZnDQATmsQcUlpWVQFZTQADg8dVB9jU3NUKzwbCPsomJddRLRXX390zOy7B2inWNQAdiK3UrTA1AA2UPCqvNqXAAYm%2BpaAyy7bSMdnNSa4kfSfAF0CJAwYZgBlGAAvNqCCAGtNEQOYABExKAFUYSccJSVVKbrBkE0kzLuH3WeXdTfPBlfMxLgAVACeIjaIAAwjI%2BDh5FhYEZAqF5PdHr80K93npfBjvtjUP88agDAQQVAIVC0LD4YjkTBUSB0ZinjVpm4mqoCZifpy6u0ecCwZDoRcsFwlGisl8sYKXF4miUCISlAL8t4mp1KWLaagQJLpbKFOzicKAUkUvLNX00I0rd5RdTxXTjTLWXL1RytQ0mp91XauQknUC9a6DfSIAikSjTfLffaSU0bUHiYUwzaqTToXCY4z416zQ8k1zM2TeWr%2BcSLCKI7m6fnY0yWWzSxnZnyiYrLF2G27Dc3C8yEz7ie4w3Nqz2%2FZaydOQDnB9GW0X2wq%2Fcqw4Ga73uTuXY2hwy46PWYt9EA
@@ -112,4 +112,49 @@ fn brute_solver_with_logic_solves_mixed_6x6() {
   let result = solver.solve();
   assert_eq!(result.solution_count, 1);
   assert_eq!(result.solution.unwrap(), solution);
+}
+
+// N4IgpgbmB2DCYBsEGcQC4DaoDGB7B6AjADQgBOuA7ugOwC%2BxO%2B6ATKRdWvYyHgWm3JV0ADgZN%2BJIZzE8%2B6AKzthaAGzjezNEum0N8tcs7q5W1Ub0BdUgDMAlgA8wAEwByAVwC2AIzBlUmKAADrjIdgAudrjQ6BLoAMwWaLIgEACGCO5g6ACcGiFhkdGxmvwALEkp6ZnZXPmhEVExaHHJSWUMqRlZRPWFTSUGIkkADJ3VPWgdPAWNxS2ltKPj3bWywQ1Fza0jy6QTtSx9c9uLbbpo8Ss1ejObAwtDSUf7q7l01iAA5mR2zgDKdgAXrUcqQghk7NBnBRPGAAhgsGdEhcXq1BBwEvotFJMVMPsQkQYKqjsfwdHirqZ%2BOYLh1rEStCS8YQyYpnmzDBcrgzWiiWZyMSo0WdcSoeYS%2BXt0UlWdSiBzeWdmSoxvLtLLObS8UclQZ%2BeLBe1OWLOAoCYzykkqa0KSppq1tSpzZZPuEABZ%2BTyhdCIqUXbj%2BvEmIPOzkGzj0yXKpKBmMXEPxvHm9UqyMfSx0IA%3D
+fn mixed_9x9_thermo_palindrome_even_multiple_solutions() -> SudokuConstraints {
+  SudokuConstraints::new(9)
+    .with_fixed_numbers([
+      FixedNumber::new(0, 0, 2), FixedNumber::new(0, 7, 8), FixedNumber::new(0, 8, 4),
+      FixedNumber::new(2, 8, 9), FixedNumber::new(3, 8, 7), FixedNumber::new(4, 8, 1),
+      FixedNumber::new(8, 3, 9), FixedNumber::new(8, 4, 7),
+    ])
+    .with_thermos([
+      Thermo(vec![
+        CellPosition::new(7, 3), CellPosition::new(6, 3),
+        CellPosition::new(5, 3), CellPosition::new(4, 3),
+      ]),
+      Thermo(vec![
+        CellPosition::new(7, 4), CellPosition::new(6, 4),
+        CellPosition::new(5, 4), CellPosition::new(4, 4),
+      ]),
+    ])
+    .with_palindromes([
+      Palindrome(vec![ CellPosition::new(0, 3), CellPosition::new(1, 2), CellPosition::new(2, 1) ]),
+      Palindrome(vec![ CellPosition::new(0, 4), CellPosition::new(1, 5), CellPosition::new(2, 6) ]),
+      Palindrome(vec![ CellPosition::new(1, 3), CellPosition::new(2, 2), CellPosition::new(3, 1) ]),
+      Palindrome(vec![ CellPosition::new(1, 4), CellPosition::new(2, 5), CellPosition::new(3, 6) ]),
+      Palindrome(vec![ CellPosition::new(2, 3), CellPosition::new(3, 2), CellPosition::new(4, 1) ]),
+      Palindrome(vec![ CellPosition::new(2, 4), CellPosition::new(3, 5), CellPosition::new(4, 6) ]),
+      Palindrome(vec![ CellPosition::new(3, 3), CellPosition::new(4, 2), CellPosition::new(5, 1) ]),
+      Palindrome(vec![ CellPosition::new(3, 4), CellPosition::new(4, 5), CellPosition::new(5, 6) ]),
+    ])
+    .with_even_cells([
+      CellPosition::new(6, 5), CellPosition::new(6, 6),
+      CellPosition::new(7, 5), CellPosition::new(7, 6),
+      CellPosition::new(7, 1), CellPosition::new(7, 2),
+      CellPosition::new(8, 1), CellPosition::new(8, 2),
+    ])
+}
+
+#[test]
+#[timeout(2_500)]
+fn brute_solver_with_logic_solves_mixed_9x9_thermo_palindrome_even_puzzle() {
+  let constraints = mixed_9x9_thermo_palindrome_even_multiple_solutions();
+  let mut solver = BruteSolver::new(constraints).with_logic();
+  let result = solver.solve();
+  assert_eq!(result.solution_count, 2);
 }

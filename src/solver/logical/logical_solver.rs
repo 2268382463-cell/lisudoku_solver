@@ -105,7 +105,9 @@ impl LogicalSolver {
           self.enrich_solution_step(&mut step);
         }
 
-        solution_steps.push(step);
+        if grid_check.solved || !self.performance_mode {
+          solution_steps.push(step);
+        }
 
         if !grid_check.solved {
           return SudokuLogicalSolveResult::no_solution(

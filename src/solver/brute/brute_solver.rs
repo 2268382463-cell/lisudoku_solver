@@ -180,7 +180,9 @@ impl BruteSolver {
         values.shuffle(&mut rand::rng());
       }
       for value in values {
-        self.state.set_value(&cell, value);
+        assert!(
+          self.state.set_value(&cell, value)
+        );
 
         self.recursive_check(depth + 1);
 

@@ -60,7 +60,7 @@ impl SolveState {
     Self::from_constraints_and_grid(constraints, grid)
   }
 
-  pub(crate) fn set_value(&mut self, cell: &CellPosition, value: u32) {
+  pub(crate) fn set_value(&mut self, cell: &CellPosition, value: u32) -> bool {
     let previous_value = self.grid[cell.row][cell.col];
 
     assert_ne!(
@@ -69,9 +69,19 @@ impl SolveState {
       "cannot set value from {} to {}", self.grid[cell.row][cell.col], value,
     );
 
-    self.grid[cell.row][cell.col] = value;
-
     let cell_index = cell.to_index(self.puzzle.grid_size);
+
+
+    if self.puzzle.cell_area_ids[cell_index].iter().any(|&area_id| {
+      if value == 0 {
+        !self.region_area_values[area_id].contains(&previous_value)
+      } else {
+        self.region_area_values[area_id].contains(&value)
+      }
+    }) {
+      return false
+    }
+
     for &area_id in &self.puzzle.cell_area_ids[cell_index] {
       if value == 0 {
         self.region_area_values[area_id].remove(&previous_value);
@@ -80,15 +90,21 @@ impl SolveState {
       }
     }
 
+    self.grid[cell.row][cell.col] = value;
+
     if value == 0 {
       self.empty_cells.insert(*cell);
     } else {
       self.empty_cells.remove(cell);
     }
+
+    true
   }
 
   pub(crate) fn clear_value(&mut self, cell: &CellPosition) {
-    self.set_value(cell, 0);
+    assert!(
+      self.set_value(cell, 0)
+    );
   }
 
   pub(crate) fn grid(&self) -> &Grid {
