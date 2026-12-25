@@ -51,7 +51,7 @@ fn main() {
 
 fn random_grid(constraints: &SudokuConstraints) -> Grid {
   let mut solver = BruteSolver::new(constraints.clone())
-    // .with_logic()
+    .with_logic()
     .with_randomize()
     .with_solution_limit(1);
   // TODO: on slow cases profile and try with even less techniques?
